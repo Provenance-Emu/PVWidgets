@@ -9,6 +9,10 @@ widget's real size, so covers and titles are never clipped on any iPhone or iPad
 Each app keeps its own stored data and its own look: it maps its data into `WidgetItem` through a
 `WidgetDataSource`, and passes a `WidgetTheme`.
 
+## Binary releases
+
+Run the Release XCFramework workflow to publish a version with prebuilt PVWidgets and PVWidgetsLayout frameworks. Apps can resolve that version using their existing SwiftPM products. Branches build from source. Set `PV_BUILD_FROM_SOURCE=1` before resolving a binary tag to use its sources.
+
 ## Targets
 
 - `PVWidgetsLayout`: Foundation only. `WidgetLayoutEngine` turns a size, a style and a game count
