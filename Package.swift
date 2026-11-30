@@ -27,12 +27,17 @@ let libraryTypeFor: (String) -> Product.Library.LibraryType? = { module in
     prebuilt.contains(module) ? nil : libraryType
 }
 
+// WidgetKit discovers these App Intents in the consuming extension. Keeping their
+// parameter wrappers in Swift source also preserves a loadable public module interface.
+let widgetTarget = Target.target(name: "PVWidgets", dependencies: ["PVWidgetsLayout", "PVWidgetsUI"])
+
 let sourceTargets: [Target] = [
     module(.target(name: "PVWidgetsLayout")),
-    module(.target(name: "PVWidgets", dependencies: ["PVWidgetsLayout"]))
+    module(.target(name: "PVWidgetsUI", dependencies: ["PVWidgetsLayout"])),
+    widgetTarget
 ] + (buildingRelease ? [] : [
     .testTarget(name: "PVWidgetsLayoutTests", dependencies: ["PVWidgetsLayout"]),
-    .testTarget(name: "PVWidgetsTests", dependencies: ["PVWidgets"])
+    .testTarget(name: "PVWidgetsTests", dependencies: ["PVWidgets", "PVWidgetsUI"])
 ])
 
 let binaryTargets: [Target] = binaryRelease.map { release in
@@ -55,12 +60,12 @@ let package = Package(
         .visionOS(.v1),
     ],
     // Product names are the same in both modes, so consumers never change.
-    products: buildFromSource ? [
-        .library(name: "PVWidgetsLayout", type: libraryTypeFor("PVWidgetsLayout"), targets: ["PVWidgetsLayout"]),
-        .library(name: "PVWidgets", type: libraryTypeFor("PVWidgets"), targets: ["PVWidgets"])
-    ] : [
-        .library(name: "PVWidgetsLayout", targets: ["PVWidgetsLayout"]),
-        .library(name: "PVWidgets", targets: ["PVWidgets", "PVWidgetsLayout"])
-    ],
-    targets: buildFromSource ? sourceTargets : binaryTargets
+    products: [
+        .library(name: "PVWidgetsLayout", type: buildFromSource ? libraryTypeFor("PVWidgetsLayout") : nil,
+                 targets: ["PVWidgetsLayout"]),
+        .library(name: "PVWidgets", targets: ["PVWidgets"])
+    ] + (buildingRelease ? [
+        .library(name: "PVWidgetsUI", type: libraryTypeFor("PVWidgetsUI"), targets: ["PVWidgetsUI"])
+    ] : []),
+    targets: buildFromSource ? sourceTargets : binaryTargets + [widgetTarget]
 )

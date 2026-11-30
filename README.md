@@ -11,7 +11,7 @@ Each app keeps its own stored data and its own look: it maps its data into `Widg
 
 ## Binary releases
 
-Run the Release XCFramework workflow to publish a version with prebuilt PVWidgets and PVWidgetsLayout frameworks. Apps can resolve that version using their existing SwiftPM products. Branches build from source. Set `PV_BUILD_FROM_SOURCE=1` before resolving a binary tag to use its sources.
+Run the Release XCFramework workflow to publish a version with prebuilt rendering and layout frameworks. Apps can resolve that version using their existing SwiftPM products. The PVWidgets product keeps its WidgetKit provider and App Intent declarations in Swift source so Xcode can extract their metadata. Branches build from source. Set `PV_BUILD_FROM_SOURCE=1` before resolving a binary tag to use its sources.
 
 ## Targets
 

@@ -16,4 +16,15 @@ jobs:
   check:
     uses: Provenance-Emu/.github/.github/workflows/check-xcframework.yml@792711d291597f74403294434b666c94b630d253
     with:
-      modules: PVWidgetsLayout PVWidgets
+      modules: PVWidgetsLayout PVWidgetsUI
+
+  widget-extension-api:
+    name: Build widget configuration and timeline provider
+    runs-on: macos-26
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: xcrun swift build --target PVWidgets
