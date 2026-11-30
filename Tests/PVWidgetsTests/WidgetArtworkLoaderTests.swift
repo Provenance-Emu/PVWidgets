@@ -3,7 +3,7 @@ import Foundation
 import ImageIO
 import Testing
 import UniformTypeIdentifiers
-@testable import PVWidgets
+@testable import PVWidgetsUI
 
 @Suite struct WidgetArtworkLoaderTests {
 
