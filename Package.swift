@@ -58,6 +58,7 @@ let package = Package(
         .macCatalyst(.v17),
         .macOS(.v14),
         .visionOS(.v1),
+        .watchOS(.v10)
     ],
     // Product names are the same in both modes, so consumers never change.
     products: [
