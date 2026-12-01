@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   check:
-    uses: Provenance-Emu/.github/.github/workflows/check-xcframework.yml@792711d291597f74403294434b666c94b630d253
+    uses: Provenance-Emu/.github/.github/workflows/check-xcframework.yml@f62d9a8f21e64532e84823584fe3222d064615a2
     with:
       modules: PVWidgetsLayout PVWidgetsUI
 
