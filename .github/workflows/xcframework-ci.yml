@@ -14,15 +14,15 @@ concurrency:
 
 jobs:
   check:
-    uses: Provenance-Emu/.github/.github/workflows/check-xcframework.yml@f62d9a8f21e64532e84823584fe3222d064615a2
+    uses: Provenance-Emu/.github/.github/workflows/check-xcframework.yml@057973856c40e44a007334b3a9670cb86a89162e
     with:
       modules: PVWidgetsLayout PVWidgetsUI
 
   widget-extension-api:
     name: Build widget configuration and timeline provider
-    runs-on: macos-26
+    runs-on: xcode-27
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:
