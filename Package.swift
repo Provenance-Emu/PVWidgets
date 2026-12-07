@@ -64,9 +64,11 @@ let package = Package(
     products: [
         .library(name: "PVWidgetsLayout", type: buildFromSource ? libraryTypeFor("PVWidgetsLayout") : nil,
                  targets: ["PVWidgetsLayout"]),
+        // Apps embed this framework next to their widget extension (an appex may not
+        // carry Frameworks/), so it is a product in every mode.
+        .library(name: "PVWidgetsUI", type: buildFromSource ? libraryTypeFor("PVWidgetsUI") : nil,
+                 targets: ["PVWidgetsUI"]),
         .library(name: "PVWidgets", targets: ["PVWidgets"])
-    ] + (buildingRelease ? [
-        .library(name: "PVWidgetsUI", type: libraryTypeFor("PVWidgetsUI"), targets: ["PVWidgetsUI"])
-    ] : []),
+    ],
     targets: buildFromSource ? sourceTargets : binaryTargets + [widgetTarget]
 )
